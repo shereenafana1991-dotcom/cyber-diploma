@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>دبلوم الأمن السيبراني</title>
+    
+    <!-- استدعاء Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استدعاء خطوط Google (Tajawal) -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&display=swap" rel="stylesheet">
+    <!-- استدعاء أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',    /* لون كحلي غامق جدًا */
+                            darker: '#0b1120',  /* لون كحلي أقرب للأسود */
+                            primary: '#2563eb', /* أزرق رئيسي */
+                            accent: '#3b82f6',  /* أزرق فاتح */
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #f8fafc;
+            /* منع تحديد ونسخ النص من خلال CSS */
+            -webkit-user-select: none; /* Safari */
+            -ms-user-select: none; /* IE 10 and IE 11 */
+            user-select: none; /* Standard syntax */
+        }
+
+        /* تأثيرات قسم الـ Hero */
+        .hero-section {
+            position: relative;
+            overflow: hidden;
+            background-color: #0b1120;
+            background-image: radial-gradient(circle at 50% 50%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                             linear-gradient(to bottom, transparent, #0b1120);
+        }
+
+        .matrix-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><text x="10" y="20" fill="white" font-family="monospace" font-size="10">0 1 1 0</text><text x="40" y="50" fill="white" font-family="monospace" font-size="10">1 0 0 1</text><text x="70" y="80" fill="white" font-family="monospace" font-size="10">0 1 0 0</text></svg>');
+            background-size: 150px;
+            animation: moveBg 60s linear infinite;
+        }
+
+        @keyframes moveBg {
+            0% { background-position: 0 0; }
+            100% { background-position: -500px 500px; }
+        }
+
+        /* بناء الدرع مع استجابة للأجهزة المختلفة */
+        .shield-container {
+            position: relative;
+            width: 220px;
+            height: 250px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .shield-container {
+                width: 250px;
+                height: 280px;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .shield-container {
+                width: 280px;
+                height: 320px;
+            }
+        }
+
+        .shield-base {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.2), rgba(15, 23, 42, 0.8));
+            border: 2px solid rgba(59, 130, 246, 0.5);
+            clip-path: polygon(50% 0%, 100% 20%, 100% 70%, 50% 100%, 0% 70%, 0% 20%);
+            box-shadow: 0 0 30px rgba(37, 99, 235, 0.4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .shield-inner {
+            position: relative;
+            width: 85%;
+            height: 85%;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            clip-path: polygon(50% 0%, 100% 20%, 100% 70%, 50% 100%, 0% 70%, 0% 20%);
+            border: 1px solid rgba(96, 165, 250, 0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-image: linear-gradient(rgba(59, 130, 246, 0.1) 1px, transparent 1px),
+                             linear-gradient(90deg, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .shield-pedestal {
+            position: absolute;
+            bottom: -30px;
+            width: 70%;
+            height: 20px;
+            background: radial-gradient(ellipse at center, rgba(37, 99, 235, 0.8) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(8px);
+            animation: pulseLight 3s infinite alternate;
+        }
+
+        @keyframes pulseLight {
+            0% { opacity: 0.5; transform: scale(0.9); }
+            100% { opacity: 1; transform: scale(1.1); }
+        }
+
+        .shield-icon {
+            font-size: 3rem;
+            color: #60a5fa;
+            text-shadow: 0 0 15px rgba(96, 165, 250, 0.8);
+            z-index: 10;
+        }
+
+        @media (min-width: 1024px) {
+            .shield-icon {
+                font-size: 4rem;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col min-h-screen text-gray-800">
+
+    <header class="bg-brand-darker border-b border-gray-800 sticky top-0 z-50">
+        <div class="py-4">
+            <div class="container mx-auto px-4 sm:px-6 max-w-7xl">
+                <div class="flex justify-between items-center">
+                    <!-- شعار أو أيقونة يمنى إن وجدت -->
+                    <div></div>
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="text-right">
+                            <h1 class="text-white font-bold text-lg sm:text-xl tracking-wide">دبلوم الأمن السيبراني</h1>
+                            <p class="text-gray-400 text-[10px] sm:text-xs mt-1">تجميعات - مراجعات - اختبارات</p>
+                        </div>
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-900/40 rounded-xl border border-blue-500/30 flex items-center justify-center shrink-0">
+                            <i class="fa-solid fa-shield-halved text-blue-400 text-xl sm:text-2xl"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-section py-12 sm:py-16 lg:py-24 border-b-4 border-brand-primary">
+        <div class="matrix-bg"></div>
+        <div class="container mx-auto px-4 sm:px-6 max-w-7xl relative z-10">
+            <div class="flex flex-col lg:flex-row items-center justify-between gap-10 lg:gap-12">
+                <div class="w-full lg:w-1/2 text-center lg:text-right order-2 lg:order-1">
+                    <h2 class="text-white font-black text-3xl sm:text-4xl lg:text-5xl leading-tight mb-4">
+                        كل ما تحتاجه للنجاح في<br>
+                        <span class="text-brand-primary text-4xl sm:text-5xl lg:text-6xl drop-shadow-md mt-2 block">دبلوم الأمن السيبراني</span>
+                    </h2>
+                    <p class="text-gray-300 text-base sm:text-lg lg:text-xl font-medium mb-8 lg:mb-10 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        تجميعات شاملة - مراجعات مركزة - نماذج اختبارات تدريبية<br class="hidden sm:block">
+                        مصممة لمساعدتك على الفهم والتدريب والتفوق.
+                    </p>
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                        <a href="#main-content" class="bg-brand-primary hover:bg-blue-500 text-white font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-xl transition-all duration-300 flex items-center gap-3 w-full sm:w-auto justify-center shadow-[0_0_20px_rgba(37,99,235,0.4)] transform hover:-translate-y-1">
+                            <span>ابدأ الآن</span>
+                            <i class="fa-solid fa-rocket"></i>
+                        </a>
+                        <button class="bg-transparent hover:bg-white/5 border-2 border-gray-600 hover:border-gray-400 text-white font-bold py-3 sm:py-4 px-6 sm:px-8 rounded-xl transition-all duration-300 flex items-center gap-3 w-full sm:w-auto justify-center">
+                            <span>استكشف المحتوى</span>
+                            <i class="fa-regular fa-folder-open"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="w-full lg:w-1/2 flex justify-center lg:justify-end order-1 lg:order-2 mb-6 lg:mb-0">
+                    <div class="shield-container">
+                        <div class="shield-pedestal"></div>
+                        <div class="shield-base">
+                            <div class="shield-inner">
+                                <i class="fa-solid fa-lock shield-icon"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <main id="main-content" class="container mx-auto px-4 sm:px-6 max-w-7xl py-10 sm:py-12 flex-grow scroll-mt-24">
+        
+        <!-- التنبيه البارز في قسم الـ Body -->
+        <div class="bg-red-50 border-r-4 border-red-500 p-4 sm:p-5 mb-8 rounded-l-xl shadow-sm animate-pulse flex items-start gap-4">
+            <div class="flex-shrink-0 mt-1">
+                <i class="fa-solid fa-triangle-exclamation text-red-500 text-2xl sm:text-3xl"></i>
+            </div>
+            <div>
+                <h4 class="text-red-800 font-bold text-lg mb-1">ملاحظة مهمة:</h4>
+                <p class="text-red-700 font-medium text-sm sm:text-base leading-relaxed">
+                    المراجعات والتجميعات لا تغني عن كتاب المقرر الدراسي، الرجاء عدم الاعتماد عليها كلياً، هي للمساعدة فقط.
+                </p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8 h-full">
+            
+            <!-- العمود الأيمن (المقررات والتجميعات) -->
+            <div class="lg:col-span-2 flex flex-col gap-6 lg:gap-8">
+                <!-- قسم المقررات -->
+                <div class="border-2 border-dashed border-gray-200 rounded-[1rem] bg-white p-5 sm:p-6 w-full shadow-sm">
+                     <div class="text-center mb-6 sm:mb-8 mt-2">
+                         <div class="bg-blue-100 w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full flex items-center justify-center mb-3 sm:mb-4">
+                             <i class="fa-solid fa-book-open text-2xl sm:text-3xl text-blue-600"></i>
+                         </div>
+                         <h3 class="text-gray-800 font-bold text-xl sm:text-2xl mb-1 sm:mb-2"> قسم المقررات الدراسية</h3>
+                         <p class="text-gray-500 font-medium text-xs sm:text-sm">اختر المستوى الدراسي لعرض المواد</p>
+                     </div>
+                     <!-- تعديل الـ Grid ليكون مناسباً لجميع الشاشات -->
+                     <div class="w-full grid grid-cols-1 min-[450px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4" id="courses-grid">
+                         <script>
+                            const links = {
+                                1: 'https://1drv.ms/f/c/ee1476c9d0345bda/IgDjsHef1hCMR5X4b0F-ziRKAb1GWxn7uvuzgmWVgDyn-ec?e=NxQNBO',
+                                2: 'https://1drv.ms/f/c/ee1476c9d0345bda/IgCOa3kOyCb9RItlEKxhPGSgAQWxgVfJBogmI2dnrDc05RA?e=YH9cbg',
+                                3: 'https://1drv.ms/f/c/ee1476c9d0345bda/IgBBsE7EG7tWRqzIpLucqUoTAeoMIisha6Z5IjpqX1wSTRo?e=xBmNfH',
+                                4: 'https://1drv.ms/f/c/ee1476c9d0345bda/IgCZpaE3zQw3SaYPzoYArPEEAaU9KQNwu3_gbsx6EQRMVrI?e=8rdlWT',
+                                5: 'https://1drv.ms/f/c/ee1476c9d0345bda/IgCkPADU-XKkSrUApfV3_gmlAYSH8lox0VAWenYbKqhQBOw?e=JG5uOY',
+                                6: 'https://1drv.ms/f/c/ee1476c9d0345bda/IgC_NSD7OE4FTqzeC7RQ-Z11ASRieHDl-UMrf3IoYkmZvso?e=PVJB8h',
+                                7: 'https://1drv.ms/f/c/ee1476c9d0345bda/IgAzmPOFKAPZTZLABVpfOzQmAQxdpOgxlXUFr8uNIOk_OF4?e=F4QpkS',
+                                8: 'https://1drv.ms/f/c/ee1476c9d0345bda/IgACTnK8Z9OhRqbIt0ZHhRXhAZvelANIECcMWl6kw9HTEkM?e=eq47eJ'
+                            };
+
+                            let htmlContent = '';
+                            for(let i=1; i<=8; i++) {
+                                const levelLink = links[i] || '#';
+                                const target = links[i] ? 'target="_blank"' : '';
+                                const activeClass = links[i] ? 'border-blue-400 bg-blue-50 shadow-sm' : 'border-gray-50 bg-gray-50 opacity-60';
+                                const textClass = links[i] ? 'text-blue-700' : 'text-gray-500';
+                                const iconClass = links[i] ? 'text-blue-600 group-hover:text-blue-700' : 'text-gray-400';
+                                
+                                htmlContent += `
+                                    <a href="${levelLink}" ${target} class="bg-white border-2 ${activeClass} hover:border-blue-500 hover:bg-blue-100 ${textClass} font-bold py-3 sm:py-4 px-3 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 group">
+                                        <i class="fa-regular fa-folder ${iconClass} text-lg"></i>
+                                        <span class="text-sm sm:text-base">مستوى ${i}</span>
+                                    </a>
+                                `;
+                            }
+                            document.write(htmlContent);
+                         </script>
+                     </div>
+                </div>
+
+                <!-- قسم التجميعات مع التصميم الاحترافي والظل الجمالي -->
+                <a href="https://1drv.ms/b/c/ee1476c9d0345bda/IQC4XpMuijRhTI77OA-480qfAa1U0F_dTm2wLZMljfZXnNA?e=x4gCKr" target="_blank" class="bg-white border border-indigo-100 rounded-[1rem] shadow-lg hover:shadow-[0_20px_40px_rgba(79,70,229,0.25)] flex items-center justify-center relative p-8 sm:p-12 group block w-full transition-all duration-500 transform hover:-translate-y-2">
+                    <div class="text-center transition-all duration-400">
+                        <div class="bg-indigo-100 w-14 h-14 sm:w-16 sm:h-16 mx-auto rounded-full flex items-center justify-center mb-3 sm:mb-4 shadow-inner group-hover:scale-110 transition-transform duration-300">
+                            <i class="fa-solid fa-layer-group text-xl sm:text-2xl text-indigo-600"></i>
+                        </div>
+                        <h3 class="text-gray-800 font-bold text-lg sm:text-xl mb-1 sm:mb-2"> قسم التجميعات والمراجعات</h3>
+                        <p class="text-gray-500 text-xs sm:text-sm mb-4">مجلد شامل لكافة المراجعات السابقة</p>
+                        <!-- زر بارز يتفاعل عند تمرير الماوس -->
+                        <span class="inline-flex items-center gap-2 text-indigo-600 text-sm sm:text-base font-bold bg-indigo-50 px-5 py-2 rounded-full transition-all duration-300 group-hover:bg-indigo-600 group-hover:text-white group-hover:shadow-md transform group-hover:-translate-y-1">
+                            <i class="fa-solid fa-arrow-pointer animate-bounce mt-1"></i> اضغط هنا لفتح الملف
+                        </span>
+                    </div>
+                </a>
+            </div>
+
+            <!-- العمود الأيسر - النماذج -->
+            <div class="lg:col-span-1">
+                <div class="border-2 border-dashed border-gray-200 rounded-[1rem] bg-white h-full lg:min-h-[520px] flex flex-col items-center p-5 sm:p-6 w-full shadow-sm">
+                     <div class="text-center mb-6 sm:mb-8 mt-2">
+                         <div class="bg-emerald-100 w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-full flex items-center justify-center mb-3 sm:mb-4">
+                             <i class="fa-solid fa-laptop-code text-2xl sm:text-3xl text-emerald-600"></i>
+                         </div>
+                         <h3 class="text-gray-800 font-bold text-xl sm:text-2xl mb-1 sm:mb-2"> قسم نماذج الاختبارات</h3>
+                         <p class="text-gray-500 font-medium text-xs sm:text-sm">اختبر معلوماتك مع النماذج المحاكية</p>
+                     </div>
+                     
+                     <div class="w-full flex flex-col gap-3 sm:gap-4 flex-grow">
+                         <script>
+                            let examsHtml = '';
+                            for(let i=1; i<=5; i++) {
+                                examsHtml += `
+                                    <a href="#" class="w-full bg-white border-2 border-emerald-50 hover:border-emerald-400 hover:bg-emerald-50 text-emerald-700 font-bold py-3 sm:py-4 px-4 rounded-xl flex items-center justify-between transition-all duration-300 group shadow-sm">
+                                        <div class="flex items-center gap-3">
+                                            <i class="fa-regular fa-file-lines text-emerald-500 text-lg"></i>
+                                            <span class="text-sm sm:text-base">اختبار تجريبي (نموذج ${i})</span>
+                                        </div>
+                                        <i class="fa-solid fa-chevron-left text-xs sm:text-sm text-emerald-400 transform group-hover:-translate-x-1 transition-transform"></i>
+                                    </a>
+                                `;
+                            }
+                            document.write(examsHtml);
+                         </script>
+                     </div>
+                     <div class="mt-6 sm:mt-auto pt-6 sm:pt-8 text-center">
+                         <p class="text-xs text-gray-400 italic">يتم تحديث النماذج بشكل دوري</p>
+                     </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-brand-darker py-6 sm:py-8 mt-auto border-t border-gray-800">
+        <div class="container mx-auto px-4 sm:px-6 text-center">
+            <div class="flex justify-center gap-5 sm:gap-6 mb-4">
+                <a href="#" class="text-gray-500 hover:text-white transition-colors"><i class="fa-brands fa-twitter text-lg sm:text-xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors"><i class="fa-brands fa-linkedin text-lg sm:text-xl"></i></a>
+                <a href="#" class="text-gray-500 hover:text-white transition-colors"><i class="fa-solid fa-envelope text-lg sm:text-xl"></i></a>
+            </div>
+            <p class="text-gray-500 text-xs sm:text-sm leading-relaxed">
+                &copy;  دبلوم الأمن السيبراني... جميع الحقوق محفوظة لمعهد ايتانا العالي للتدريب
+                <br>
+                <span class="text-gray-400 font-medium inline-block mt-1">اعداد المدربة شيرين عبدالرحمن عفانه</span>
+            </p>
+        </div>
+    </footer>
+
+    <!-- سكربت حماية الكود ومنع النسخ -->
+    <script>
+        // منع النقر بزر الماوس الأيمن (Context Menu)
+        document.addEventListener('contextmenu', function(e) {
+            e.preventDefault();
+        });
+
+        // منع اختصارات لوحة المفاتيح
+        document.addEventListener('keydown', function(e) {
+            // F12 (أدوات المطور)
+            if (e.keyCode === 123) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+I (أدوات المطور)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 73) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+Shift+J (أدوات المطور)
+            if (e.ctrlKey && e.shiftKey && e.keyCode === 74) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+U (عرض مصدر الصفحة)
+            if (e.ctrlKey && e.keyCode === 85) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+S (حفظ الصفحة)
+            if (e.ctrlKey && e.keyCode === 83) {
+                e.preventDefault();
+                return false;
+            }
+            // Ctrl+C (النسخ)
+            if (e.ctrlKey && e.keyCode === 67) {
+                e.preventDefault();
+                return false;
+            }
+        });
+
+        // منع سحب وإفلات العناصر (Drag & Drop)
+        document.addEventListener('dragstart', function(e) {
+            e.preventDefault();
+        });
+    </script>
+
+</body>
+</html>
